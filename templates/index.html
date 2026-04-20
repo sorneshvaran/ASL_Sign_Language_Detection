@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignSpeak — Real-time ASL Detection</title>
+  <meta name="description" content="Real-time American Sign Language detection powered by AI and computer vision." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ─── Background orbs ──────────────────────────────────── -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb--purple"></div>
+    <div class="orb orb--cyan"></div>
+    <div class="orb orb--pink"></div>
+  </div>
+
+  <!-- ─── Header ───────────────────────────────────────────── -->
+  <header id="site-header" class="header">
+    <div class="header__brand">
+      <span class="header__icon">🤟</span>
+      <h1 class="header__title">Sign<span class="gradient-text">Speak</span></h1>
+    </div>
+    <div class="header__status" id="live-status">
+      <span class="status-dot"></span>
+      <span class="status-label">Live</span>
+    </div>
+  </header>
+
+  <!-- ─── Main ─────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <h2 class="hero__title">Real-time <span class="gradient-text">ASL Detection</span></h2>
+      <p class="hero__subtitle">Show a hand sign to your webcam and watch AI recognise it instantly.</p>
+    </section>
+
+    <!-- Content (webcam + prediction) -->
+    <section class="content" id="content">
+
+      <!-- Webcam card -->
+      <div class="webcam-card" id="webcam-card">
+        <div class="webcam-card__hud">
+          <span class="hud-corner hud-corner--tl"></span>
+          <span class="hud-corner hud-corner--tr"></span>
+          <span class="hud-corner hud-corner--bl"></span>
+          <span class="hud-corner hud-corner--br"></span>
+        </div>
+        <img id="webcam-feed" src="/video_feed" alt="Live webcam feed with hand detection overlay" />
+        <div class="webcam-card__badge">
+          <span class="badge-dot"></span> LIVE
+        </div>
+      </div>
+
+      <!-- Prediction panel -->
+      <div class="panel" id="prediction-panel">
+
+        <!-- Detection status -->
+        <div class="panel__status" id="detection-status">
+          <span class="panel__status-dot"></span>
+          <span id="status-text">Show your hand</span>
+        </div>
+
+        <!-- Predicted letter -->
+        <div class="prediction-display" id="prediction-display">
+          <span class="prediction-letter" id="predicted-letter">?</span>
+        </div>
+
+        <!-- Confidence -->
+        <div class="confidence" id="confidence-section">
+          <div class="confidence__header">
+            <span class="confidence__label">Confidence</span>
+            <span class="confidence__value" id="confidence-value">0%</span>
+          </div>
+          <div class="confidence__track">
+            <div class="confidence__bar" id="confidence-bar"></div>
+          </div>
+        </div>
+
+        <!-- Hold progress -->
+        <div class="hold" id="hold-section">
+          <div class="hold__header">
+            <span class="hold__label" id="hold-text">Hold sign to add…</span>
+          </div>
+          <div class="hold__track">
+            <div class="hold__bar" id="hold-bar"></div>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Sentence builder -->
+        <div class="sentence" id="sentence-section">
+          <span class="sentence__label">Sentence Builder</span>
+          <div class="sentence__display" id="sentence-display">
+            <span class="sentence__text" id="sentence-text"></span>
+            <span class="sentence__cursor"></span>
+          </div>
+          <div class="sentence__actions">
+            <button class="btn btn--secondary" id="space-btn" onclick="addSpace()">␣ Space</button>
+            <button class="btn btn--secondary" id="delete-btn" onclick="deleteLast()">⌫ Delete</button>
+            <button class="btn btn--secondary" id="clear-btn" onclick="clearSentence()">✕ Clear</button>
+            <button class="btn btn--accent" id="copy-btn" onclick="copySentence()">📋 Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alphabet reference -->
+    <section class="alphabet" id="alphabet">
+      <h3 class="section-title">ASL Alphabet Reference</h3>
+      <div class="alphabet__grid" id="alphabet-grid">
+        <!-- JS will populate this -->
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" id="stats">
+      <div class="stat-card" id="stat-detections">
+        <span class="stat-card__icon">🔍</span>
+        <span class="stat-card__value" id="stat-detections-val">0</span>
+        <span class="stat-card__label">Detections</span>
+      </div>
+      <div class="stat-card" id="stat-confidence">
+        <span class="stat-card__icon">🎯</span>
+        <span class="stat-card__value" id="stat-confidence-val">0%</span>
+        <span class="stat-card__label">Avg Confidence</span>
+      </div>
+      <div class="stat-card" id="stat-session">
+        <span class="stat-card__icon">⏱️</span>
+        <span class="stat-card__value" id="stat-session-val">00:00</span>
+        <span class="stat-card__label">Session Time</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── Footer ───────────────────────────────────────────── -->
+  <footer class="footer" id="site-footer">
+    <p>Built with <span class="gradient-text">MediaPipe</span> · scikit-learn · Flask</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
